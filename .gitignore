@@ -1,0 +1,10 @@
+build/
+out/
+old/
+backup-plugins/
+third_party/imgui/
+third_party/minhook/build/
+*.log
+*.asi
+.vs/
+.vscode/
