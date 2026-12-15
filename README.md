@@ -6,6 +6,12 @@ Overlay de FPS e telemetria para o **VODKA**, carregado como plugin `.asi` pelo 
 
 O HUD é desenhado numa **janela própria** (Direct2D), transparente e que deixa o clique passar. Ele **não mexe na swapchain do jogo**, então convive com DLSS-G / Streamline, XeSS-FG e RTXMFG sem conflito.
 
+## Prints
+
+| HUD com frame generation (modo Detalhado) | Menu in-game (F1) |
+|---|---|
+| ![HUD com frame generation](docs/img/hud-frame-gen.png) | ![Menu do ViceFPS](docs/img/menu.png) |
+
 ## Recursos
 
 - FPS e frametime, com cores (verde / amarelo / vermelho) por limites configuráveis
@@ -132,6 +138,8 @@ Projeto independente; não contém arquivos do jogo e não é afiliado ao desenv
 ## English
 
 **ViceFPS** is an FPS and telemetry overlay for **VODKA**, loaded as a `.asi` plugin by **VISE**. It draws in its own transparent, click-through Direct2D window and never touches the game's swapchain, so it works alongside DLSS-G / Streamline, XeSS-FG and RTXMFG.
+
+![HUD](docs/img/hud-frame-gen.png)
 
 **Features:** FPS/frametime with color thresholds, min/avg/max, 1% and 0.1% lows, FPS graph, base vs. generated FPS with frame generation, NVIDIA GPU stats (NVML), process VRAM (DXGI), CPU per-core usage, RAM, clock and session time. In-game menu on **F1** (mouse driven). 4 modes, 7 positions, 5 languages (PT, EN, ES, IT, RU).
 
