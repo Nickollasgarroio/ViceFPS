@@ -1,150 +1,130 @@
 # ViceFPS
 
-Overlay de FPS e telemetria para o **VODKA**, carregado como plugin `.asi` pelo **VISE**.
+FPS and telemetry overlay for **VODKA**, loaded as a `.asi` plugin by **VISE**.
 
-> 🇬🇧 English summary [below](#english).
+The HUD is drawn in its **own window** (Direct2D) that is transparent and click-through. It **never touches the game's swapchain**, so it works alongside DLSS-G / Streamline, XeSS-FG and RTXMFG without conflicts.
 
-O HUD é desenhado numa **janela própria** (Direct2D), transparente e que deixa o clique passar. Ele **não mexe na swapchain do jogo**, então convive com DLSS-G / Streamline, XeSS-FG e RTXMFG sem conflito.
+## Screenshots
 
-## Prints
-
-| HUD com frame generation (modo Detalhado) | Menu in-game (F1) |
+| HUD with frame generation (Detailed mode) | In-game menu (F1) |
 |---|---|
-| ![HUD com frame generation](docs/img/hud-frame-gen.png) | ![Menu do ViceFPS](docs/img/menu.png) |
+| ![HUD with frame generation](docs/img/hud-frame-gen.png) | ![ViceFPS menu](docs/img/menu.png) |
 
-## Recursos
+## Features
 
-- FPS e frametime, com cores (verde / amarelo / vermelho) por limites configuráveis
-- Mín / média / máx, 1% low e 0,1% low numa janela de tempo configurável
-- Gráfico de FPS
-- **Frame generation**: mostra FPS base e FPS gerado (DLSS-G, XeSS-FG, RTXMFG)
-- GPU (NVIDIA, via NVML): uso, temperatura, clock, clock de memória, fan, consumo, VRAM total
-- VRAM do processo e orçamento (DXGI)
-- CPU: nome, uso geral, uso por núcleo, clock
-- RAM do sistema e do processo
-- Relógio e tempo de sessão
-- Menu in-game (**F1**) com mouse: modo, posição, opacidade, fundo, escala, idioma, mover com o mouse
-- 4 modos: **Compacto** (só FPS), **Normal**, **Detalhado** (gráfico), **Completo** (toda a telemetria)
-- 7 posições: cantos, centros superior/inferior ou livre
-- Idiomas: Português, English, Español, Italiano, Русский (`auto` segue o Windows)
-- Sem dependência do VC++ Redistributable
+- FPS and frametime, color-coded (green / yellow / red) by configurable thresholds
+- Min / avg / max, 1% low and 0.1% low over a configurable time window
+- FPS graph
+- **Frame generation**: shows base FPS and generated FPS (DLSS-G, XeSS-FG, RTXMFG)
+- GPU (NVIDIA, via NVML): usage, temperature, core clock, memory clock, fan, power draw, total VRAM
+- Process VRAM and budget (DXGI)
+- CPU: name, total usage, per-core usage, clock
+- System and process RAM
+- Clock and session time
+- Mouse-driven in-game menu (**F1**): mode, position, opacity, background, size, language, move with the mouse
+- 4 modes: **Compact** (FPS only), **Normal**, **Detailed** (graph), **Full** (all telemetry)
+- 7 positions: corners, top/bottom center, or custom
+- Languages: Português, English, Español, Italiano, Русский (`auto` follows Windows)
+- No VC++ Redistributable required
 
-## Requisitos
+## Requirements
 
 - Windows 10/11 x64
-- VODKA com **VISE** instalado
-- GPU NVIDIA para a telemetria completa de GPU (em outras placas o resto funciona; a GPU aparece como indisponível)
+- VODKA with **VISE** installed
+- NVIDIA GPU for full GPU telemetry (on other cards everything else works; GPU stats show as unavailable)
 
-## Instalação
+## Installation
 
-1. Baixe o `ViceFPS.zip` em [Releases](../../releases).
-2. Copie `ViceFPS.asi` para a pasta `plugins` do VISE (a pasta que tem o `vise.ini`).
-3. Abra o jogo. Na primeira execução é criado o `ViceFPS.ini` ao lado do `.asi`.
-4. Aperte **F1** para abrir o menu.
+1. Download `ViceFPS.zip` from [Releases](../../releases).
+2. Copy `ViceFPS.asi` into VISE's `plugins` folder (the folder containing `vise.ini`).
+3. Start the game. `ViceFPS.ini` is created next to the `.asi` on first run.
+4. Press **F1** to open the menu.
 
-Para desativar: renomeie para `ViceFPS.asi.disabled` (ou use o Mod Manager do VODKA).
+To disable it, rename it to `ViceFPS.asi.disabled` (or use the VODKA Mod Manager).
 
-## Configuração (`ViceFPS.ini`)
+## Configuration (`ViceFPS.ini`)
 
-O arquivo é UTF-8 e pode ser editado pelo menu, à mão ou pelo Mod Manager. Comentários são preservados.
+The file is UTF-8 and can be edited from the menu, by hand, or with the Mod Manager. Comments are preserved.
 
 ### `[ViceFPS]`
 
-| Chave | Padrão | Descrição |
+| Key | Default | Description |
 |---|---|---|
 | `Language` | `auto` | `auto`, `pt`, `en`, `es`, `it`, `ru` |
-| `Enabled` | `1` | HUD visível ao abrir o jogo |
-| `Mode` | `1` | `0` Compacto, `1` Normal, `2` Detalhado, `3` Completo |
-| `Position` | `0` | `0` sup. esq., `1` sup. centro, `2` sup. dir., `3` inf. esq., `4` inf. centro, `5` inf. dir., `6` livre |
-| `CustomX` / `CustomY` | `0.020` | Posição livre, fração da tela (0.0–1.0) |
-| `Margin` | `16` | Distância da borda (px em 1080p) |
-| `Background` | `1` | Painel com fundo (`0` = só texto com contorno) |
-| `Opacity` | `0.80` | Opacidade do overlay (0.10–1.00) |
-| `Scale` | `1.00` | Escala do HUD (0.5–3.0); já se ajusta à resolução |
-| `FpsGood` / `FpsWarn` | `60` / `30` | Limites das cores do FPS |
-| `GraphFrames` | `120` | Amostras no gráfico (30–1000) |
-| `StatsWindowSec` | `10` | Janela (s) de 1% low, 0,1% low e média (1–60) |
-| `UpdateMs` | `500` | Intervalo de leitura do FPS em ms (50–2000) |
-| `ShowClock` | `1` | Relógio e tempo de sessão no modo Completo |
+| `Enabled` | `1` | HUD visible when the game starts |
+| `Mode` | `1` | `0` Compact, `1` Normal, `2` Detailed, `3` Full |
+| `Position` | `0` | `0` top left, `1` top center, `2` top right, `3` bottom left, `4` bottom center, `5` bottom right, `6` custom |
+| `CustomX` / `CustomY` | `0.020` | Custom position, as a fraction of the screen (0.0–1.0) |
+| `Margin` | `16` | Distance from the screen edge (px at 1080p) |
+| `Background` | `1` | Panel with background (`0` = outlined text only) |
+| `Opacity` | `0.80` | Overlay opacity (0.10–1.00) |
+| `Scale` | `1.00` | HUD scale (0.5–3.0); already adapts to resolution |
+| `FpsGood` / `FpsWarn` | `60` / `30` | FPS color thresholds |
+| `GraphFrames` | `120` | Samples shown in the graph (30–1000) |
+| `StatsWindowSec` | `10` | Window (s) for 1% low, 0.1% low and average (1–60) |
+| `UpdateMs` | `500` | FPS sampling interval in ms (50–2000) |
+| `ShowClock` | `1` | Clock and session time in Full mode |
 
 ### `[Keys]`
 
-Aceitam nome (`F1`..`F12`) ou [código virtual](https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes) (ex.: `0x70`). `0` = sem atalho.
+Accept a key name (`F1`..`F12`) or a [virtual-key code](https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes) (e.g. `0x70`). `0` = no hotkey.
 
-| Chave | Padrão | Ação |
+| Key | Default | Action |
 |---|---|---|
-| `Menu` | `F1` | Abre/fecha o menu |
-| `ToggleHud` | `0` | Liga/desliga o HUD |
-| `CycleMode` | `0` | Próximo modo |
-| `CyclePosition` | `0` | Próxima posição |
-| `ToggleBackground` | `0` | Com/sem fundo |
-| `EditPosition` | `0` | Mover com o mouse |
-| `ResetStats` | `0` | Zera mín/méd/máx e o gráfico |
+| `Menu` | `F1` | Open/close the menu |
+| `ToggleHud` | `0` | Show/hide the HUD |
+| `CycleMode` | `0` | Next mode |
+| `CyclePosition` | `0` | Next position |
+| `ToggleBackground` | `0` | Background on/off |
+| `EditPosition` | `0` | Move with the mouse |
+| `ResetStats` | `0` | Reset min/avg/max and the graph |
 
-## Como funciona
+## How it works
 
-| Dado | Fonte |
+| Data | Source |
 |---|---|
-| FPS / frametime | Título da janela do VODKA (sem hook) |
-| Quadros gerados | Hook (MinHook) só de **leitura** em `slDLSSGGetState` / `xefgSwapChainGetLastPresentStatus`, que o VODKA já chama a cada quadro; ou `RTXMFG-Universal.status.json` |
-| GPU | NVML (`nvml.dll` do driver NVIDIA) |
-| VRAM do processo | DXGI `QueryVideoMemoryInfo` |
-| CPU / RAM | PDH e PSAPI |
+| FPS / frametime | VODKA window title (no hook) |
+| Generated frames | **Read-only** hook (MinHook) on `slDLSSGGetState` / `xefgSwapChainGetLastPresentStatus`, which VODKA already calls every frame; or `RTXMFG-Universal.status.json` |
+| GPU | NVML (`nvml.dll` from the NVIDIA driver) |
+| Process VRAM | DXGI `QueryVideoMemoryInfo` |
+| CPU / RAM | PDH and PSAPI |
 
-Log em `ViceFPS.log`, ao lado do `.asi`.
+Log file: `ViceFPS.log`, next to the `.asi`.
 
-## Compilar
+## Building
 
-Requer Visual Studio 2022 (C++ desktop) e CMake ≥ 3.20. Clone com submódulos:
+Requires Visual Studio 2022 or newer (Desktop development with C++) and CMake ≥ 3.20. Clone with submodules:
 
 ```powershell
 git clone --recursive https://github.com/Nickollasgarroio/ViceFPS.git
-```
-
-```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cd ViceFPS
+cmake -S . -B build -A x64
 cmake --build build --config Release --target ViceFPS
-# saída: build/Release/ViceFPS.asi
+# output: build/Release/ViceFPS.asi
 ```
 
-Alvos de teste (fora do jogo): `vicefps_host` (carrega o `.asi` numa janela), `menu_test` + `fake_sl` (menu e frame generation com um Streamline falso).
+Test targets (outside the game): `vicefps_host` (loads the `.asi` into a window), `menu_test` + `fake_sl` (menu and frame generation with a fake Streamline).
 
-O CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) compila a cada push e publica o `ViceFPS.zip` como Release ao criar uma tag `v*`.
+CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) builds on every push and publishes `ViceFPS.zip` as a Release when a `v*` tag is pushed.
 
-## Estrutura
+## Project layout
 
 ```
 src/
-  main.cpp       entrada do .asi, log, thread de inicialização
-  config.cpp     leitura/gravação do ViceFPS.ini (UTF-8)
-  fpssource.cpp  FPS pelo título da janela + status do RTXMFG
-  fgcount.cpp    contagem de quadros gerados (DLSS-G / XeSS-FG)
+  main.cpp       .asi entry point, log, init thread
+  config.cpp     ViceFPS.ini read/write (UTF-8)
+  fpssource.cpp  FPS from the window title + RTXMFG status
+  fgcount.cpp    generated-frame counting (DLSS-G / XeSS-FG)
   telemetry.cpp  GPU, CPU, RAM, VRAM
-  input.cpp      teclado e mouse
-  overlay.cpp    janelas do HUD e do menu (Direct2D / DirectWrite)
-  lang.cpp       traduções
-test/            programas de teste
+  input.cpp      keyboard and mouse
+  overlay.cpp    HUD and menu windows (Direct2D / DirectWrite)
+  lang.cpp       translations
+test/            test programs
 third_party/minhook
 ```
 
-## Licença
+## License
 
 [MIT](LICENSE). MinHook: BSD 2-Clause.
 
-Projeto independente; não contém arquivos do jogo e não é afiliado ao desenvolvedor ou à publicadora.
-
----
-
-## English
-
-**ViceFPS** is an FPS and telemetry overlay for **VODKA**, loaded as a `.asi` plugin by **VISE**. It draws in its own transparent, click-through Direct2D window and never touches the game's swapchain, so it works alongside DLSS-G / Streamline, XeSS-FG and RTXMFG.
-
-![HUD](docs/img/hud-frame-gen.png)
-
-**Features:** FPS/frametime with color thresholds, min/avg/max, 1% and 0.1% lows, FPS graph, base vs. generated FPS with frame generation, NVIDIA GPU stats (NVML), process VRAM (DXGI), CPU per-core usage, RAM, clock and session time. In-game menu on **F1** (mouse driven). 4 modes, 7 positions, 5 languages (PT, EN, ES, IT, RU).
-
-**Install:** download `ViceFPS.zip` from [Releases](../../releases), copy `ViceFPS.asi` into VISE's `plugins` folder (next to `vise.ini`), start the game and press **F1**. `ViceFPS.ini` is created on first run; see the tables above for every key.
-
-**Build:** VS 2022 + CMake 3.20 — `cmake -S . -B build -A x64 && cmake --build build --config Release --target ViceFPS`.
-
-**License:** MIT.
+Independent project; contains no game files and is not affiliated with the game's developer or publisher.
