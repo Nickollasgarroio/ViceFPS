@@ -89,7 +89,11 @@ Log em `ViceFPS.log`, ao lado do `.asi`.
 
 ## Compilar
 
-Requer Visual Studio 2022 (C++ desktop) e CMake ≥ 3.20.
+Requer Visual Studio 2022 (C++ desktop) e CMake ≥ 3.20. Clone com submódulos:
+
+```powershell
+git clone --recursive https://github.com/Nickollasgarroio/ViceFPS.git
+```
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
